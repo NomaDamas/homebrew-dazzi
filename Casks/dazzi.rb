@@ -1,8 +1,8 @@
 cask "dazzi" do
   arch arm: "arm64"
 
-  version "0.7.0"
-  sha256 arm: "5ccf96b14771ba13d61e6d2187fec587ae1cc6b4fbb66528d5ec1c89a55fce46"
+  version "0.7.1"
+  sha256 arm: "7e2ff4a0bd8c3a375ab4b90e726e1936ab40cac04963f633bcf753a2b7426c9f"
 
   url "https://github.com/NomaDamas/AutoRAG-app/releases/download/v#{version}/Dazzi-#{version}-#{arch}.dmg",
       verified: "github.com/NomaDamas/AutoRAG-app/"
