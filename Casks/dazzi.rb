@@ -4,23 +4,21 @@ cask "dazzi" do
   version "0.8.1"
   sha256 arm: "3c3d73ec4121ab976b09203d8f3f841eaf913e574ce98143aa91ee39b326407c"
 
-  url "https://github.com/NomaDamas/AutoRAG-app/releases/download/v#{version}/Dazzi-#{version}-#{arch}.dmg",
-      verified: "github.com/NomaDamas/AutoRAG-app/"
+  url "https://dl.nomadamas.org/v#{version}/Dazzi-#{version}-#{arch}.dmg",
+      verified: "dl.nomadamas.org/"
   name "Dazzi"
   desc "Local-first Finder with AI search over your files, powered by AutoRAG"
-  homepage "https://github.com/NomaDamas/AutoRAG-app"
+  homepage "https://dazziapp.com"
 
   livecheck do
-    url :url
-    strategy :github_latest
+    url "https://dl.nomadamas.org/latest/latest-mac.yml"
+    strategy :electron_builder
   end
 
-  # The app updates itself (electron-updater); brew upgrade only needs to catch up, not fight it.
   auto_updates true
   depends_on arch: :arm64
   depends_on macos: :ventura
 
   app "Dazzi.app"
-  # The dazzi command (dazzi <folder> opens it in Dazzi); the app also links it itself on first start, so either order works.
   binary "#{appdir}/Dazzi.app/Contents/Resources/bin/dazzi"
 end
