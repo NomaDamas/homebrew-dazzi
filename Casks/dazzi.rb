@@ -2,7 +2,7 @@ cask "dazzi" do
   arch arm: "arm64"
 
   version "0.8.2"
-  sha256 arm: "674b4f5b38b84e3c7d60bdd1d6ebeec5ef9db884745aab6056de3f6253a58b73"
+  sha256 arm: "7c18cd54a4b0e54b1a1f0979eadbd57f215bd5c82ae48d19d2052a971a6d72a4"
 
   url "https://dl.nomadamas.org/v#{version}/Dazzi-#{version}-#{arch}.dmg",
       verified: "dl.nomadamas.org/"
