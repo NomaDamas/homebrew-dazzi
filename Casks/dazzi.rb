@@ -1,8 +1,8 @@
 cask "dazzi" do
   arch arm: "arm64"
 
-  version "0.8.3"
-  sha256 arm: "220c96f6211ff8f38f00f1129d4a54377be78ed90e9a567ae82cec4d27a3cf1e"
+  version "0.9.0"
+  sha256 arm: "4ddbbfb2bdf9a20d01a04be2dcf6b9fadb964a72a9b60c2eb29c4028bd15eaa0"
 
   url "https://dl.nomadamas.org/v#{version}/Dazzi-#{version}-#{arch}.dmg",
       verified: "dl.nomadamas.org/"
@@ -21,4 +21,28 @@ cask "dazzi" do
 
   app "Dazzi.app"
   binary "#{appdir}/Dazzi.app/Contents/Resources/bin/dazzi"
+
+  uninstall quit:      "com.autorag.app",
+            launchctl: [
+              "com.autorag.app.refresh",
+              "com.autorag.automate",
+            ]
+
+  zap trash: [
+    "~/.autorag",
+    "~/.cache/im-not-llm",
+    "~/.cache/minsync",
+    "~/Library/Application Support/@autorag/app",
+    "~/Library/Application Support/Dazzi",
+    "~/Library/Caches/@autorag/app",
+    "~/Library/Caches/Dazzi",
+    "~/Library/Caches/com.autorag.app",
+    "~/Library/Caches/com.autorag.app.ShipIt",
+    "~/Library/HTTPStorages/com.autorag.app",
+    "~/Library/Logs/@autorag/app",
+    "~/Library/Logs/Dazzi",
+    "~/Library/Preferences/com.autorag.app.plist",
+    "~/Library/Saved Application State/com.autorag.app.savedState",
+    "~/Library/WebKit/com.autorag.app",
+  ]
 end
